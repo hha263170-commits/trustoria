@@ -157,12 +157,7 @@ export default function App() {
 
   if (isLoadingData && !pageData) {
     return (
-      <div className="min-h-screen bg-luxury-ivory text-neutral-700 flex items-center justify-center font-sans">
-        <div className="text-center space-y-2">
-          <div className="mx-auto h-8 w-8 rounded-full border-2 border-gold-400 border-t-transparent animate-spin" />
-          <p className="text-xs uppercase tracking-[0.2em] font-semibold">Memuat data dari Supabase</p>
-        </div>
-      </div>
+      <div className="min-h-screen bg-luxury-ivory" />
     );
   }
 
