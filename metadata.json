@@ -1,0 +1,8 @@
+{
+  "name": "Trustoria Wedding Organizer",
+  "description": "Premium, elegant, and luxury wedding planner and organizer website in Bahasa Indonesia, with a comprehensive admin dashboard for content management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

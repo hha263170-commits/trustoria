@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-gold-50: #FAF7F2;
+  --color-gold-100: #F3ECE0;
+  --color-gold-200: #E6D8BE;
+  --color-gold-300: #D8C197;
+  --color-gold-400: #C9A86A;
+  --color-gold-500: #B79153;
+  --color-gold-600: #9E783E;
+  --color-gold-700: #815E30;
+  --color-gold-800: #644725;
+  --color-gold-900: #4B341C;
+
+  --color-luxury-ivory: #F8F6F2;
+  --color-luxury-dark: #1A1A1A;
+  --color-luxury-beige: #F1EFEA;
+}
+
+/* Custom smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom fade-in and premium scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F6F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9A86A;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B79153;
+}
+
+/* Masonry grid helper */
+.masonry-grid {
+  display: flex;
+  margin-left: -16px; /* gutter size offset */
+  width: auto;
+}
+.masonry-grid_column {
+  padding-left: 16px; /* gutter size */
+  background-clip: padding-box;
+}
+
+/* CSS transition for clean hover overlays */
+.hover-gold-overlay {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
