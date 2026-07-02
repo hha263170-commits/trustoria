@@ -1,10 +1,14 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = process.env.SUPABASE_URL || 'https://lebpghjkkpusqrusgrnp.supabase.co';
-const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxlYnBnaGpra3B1c3FydXNncm5wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI4NjQzMDAsImV4cCI6MjA5ODQ0MDMwMH0.uYjxoNNNPfw9Hx3QKqCnodLhegZHrqABmT6GASpOZnc';
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
 
 // Service role key untuk server-side operations (write access)
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+if (!supabaseUrl || !supabaseAnonKey) {
+  throw new Error('SUPABASE_URL and SUPABASE_ANON_KEY must be configured in the runtime environment.');
+}
 
 // Client untuk operasi publik (read access)
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);

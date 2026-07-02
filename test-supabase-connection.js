@@ -7,9 +7,9 @@ const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 console.log('Testing Supabase connections...');
-console.log('URL:', supabaseUrl);
-console.log('Anon Key:', supabaseAnonKey?.substring(0, 20) + '...');
-console.log('Service Key:', supabaseServiceKey?.substring(0, 20) + '...');
+console.log('URL configured:', Boolean(supabaseUrl));
+console.log('Anon key configured:', Boolean(supabaseAnonKey));
+console.log('Service key configured:', Boolean(supabaseServiceKey));
 
 const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey, {
   auth: {
