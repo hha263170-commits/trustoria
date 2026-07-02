@@ -5,8 +5,7 @@
 
 import { Package, ServiceItem, GalleryItem, TestimonialItem, BlogItem, FAQItem, SEOSettings, PageContent, MediaFile, ContactSubmission, TeamMember } from './types';
 
-const SUPABASE_IMAGE_BASE_URL = 'https://lebpghjkkpusqrusgrnp.supabase.co/storage/v1/object/public/uploads';
-const supabaseImage = (fileName: string) => `${SUPABASE_IMAGE_BASE_URL}/${fileName}`;
+const supabaseImage = (fileName: string) => `/api/storage/uploads/${fileName}`;
 
 const SUPABASE_IMAGES = {
   teamSarah: supabaseImage('1782890966602_12.png'),

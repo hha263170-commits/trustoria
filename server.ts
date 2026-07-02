@@ -119,6 +119,16 @@ async function startServer() {
     res.json({ status: "ok", provider: "supabase" });
   });
 
+  app.get("/api/storage/uploads/:fileName", (req, res) => {
+    const fileName = String(req.params.fileName || "").replace(/[^a-zA-Z0-9._-]/g, "");
+    if (!fileName) {
+      return res.status(400).json({ error: "Invalid file name" });
+    }
+
+    const publicUrl = `${process.env.SUPABASE_URL}/storage/v1/object/public/uploads/${encodeURIComponent(fileName)}`;
+    return res.redirect(302, publicUrl);
+  });
+
   // DB Status Check
   app.get("/api/db-status", async (req, res) => {
     try {
@@ -600,17 +610,9 @@ async function startServer() {
         });
       }
 
-      // Ambil public URL
-      const { data: publicUrlData } = supabase.storage
-        .from(bucketName)
-        .getPublicUrl(pathName);
-
-      if (!publicUrlData?.publicUrl) {
-        return res.status(500).json({ error: "Gagal mendapatkan URL publik dari Supabase Storage." });
-      }
-
-      console.log("Upload berhasil:", publicUrlData.publicUrl);
-      return res.json({ url: publicUrlData.publicUrl });
+      const publicPath = `/api/storage/uploads/${encodeURIComponent(pathName)}`;
+      console.log("Upload berhasil:", publicPath);
+      return res.json({ url: publicPath });
 
     } catch (err: any) {
       console.error("Upload error:", err);

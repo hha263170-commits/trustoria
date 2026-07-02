@@ -12,11 +12,11 @@ interface ImageUploaderProps {
   className?: string;
 }
 
-const SUPABASE_UPLOADS_PUBLIC_URL = 'https://lebpghjkkpusqrusgrnp.supabase.co/storage/v1/object/public/uploads/';
+const SUPABASE_UPLOADS_PUBLIC_PATH = '/api/storage/uploads/';
 
 const isAllowedImageUrl = (url: string) => {
   const trimmed = url.trim();
-  return !trimmed || trimmed.startsWith(SUPABASE_UPLOADS_PUBLIC_URL);
+  return !trimmed || trimmed.startsWith(SUPABASE_UPLOADS_PUBLIC_PATH);
 };
 
 export default function ImageUploader({
@@ -216,7 +216,7 @@ export default function ImageUploader({
             type="text"
             value={value}
             onChange={(e) => handleManualUrlChange(e.target.value)}
-            placeholder={`${SUPABASE_UPLOADS_PUBLIC_URL}nama-file.png`}
+            placeholder={`${SUPABASE_UPLOADS_PUBLIC_PATH}nama-file.png`}
             className="flex-1 px-3 py-2 text-xs border border-gold-200 bg-white rounded-xl focus:ring-1 focus:ring-gold-400 focus:border-gold-400 outline-none"
           />
           {value && (

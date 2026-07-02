@@ -4,7 +4,7 @@ import 'dotenv/config';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'trustoria-secret-key-123';
 
-console.log('JWT Secret:', JWT_SECRET);
+console.log('JWT secret configured:', Boolean(JWT_SECRET));
 
 const token = jwt.sign(
   { uid: 'test-user', email: 'admin@trustoria.com' }, 

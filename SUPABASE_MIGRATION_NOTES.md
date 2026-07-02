@@ -28,8 +28,8 @@ Anda perlu mendapatkan Service Role Key dari Supabase Dashboard:
 5. Replace placeholder di `.env`:
 
 ```bash
-# Ganti SERVICE_KEY_PLACEHOLDER dengan key yang sebenarnya
-SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxlYnBnaGpra3B1c3FydXNncm5wIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4Mjg2NDMwMCwiZXhwIjoyMDk4NDQwMzAwfQ.REAL_SERVICE_KEY_HERE
+# Ganti placeholder dengan key yang sebenarnya di environment lokal/Netlify
+SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
 ```
 
 ### 2. Database Schema Setup
